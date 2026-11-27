@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>SKYWARD RINGS — a flight game</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="game-canvas"></canvas>
+  <div id="hud"></div>
+  <div id="overlay"></div>
+  <div id="touch-controls">
+    <div class="touch-left">
+      <button id="t-left" aria-label="Turn left">◀</button>
+      <button id="t-right" aria-label="Turn right">▶</button>
+    </div>
+    <div class="touch-right">
+      <button id="t-up" aria-label="Pitch up">▲</button>
+      <button id="t-down" aria-label="Pitch down">▼</button>
+      <button id="t-thr" aria-label="Throttle">THR</button>
+      <button id="t-view" aria-label="Toggle view">VIEW</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
