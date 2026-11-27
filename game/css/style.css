@@ -1,0 +1,122 @@
+/* style.css — SKYWARD RINGS presentation: HUD, menus, touch controls.
+   Dark glass panels over the sky so the instruments read at a glance. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; overflow: hidden; background: #0c1116; }
+body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: #eef3f8; }
+
+#game-wrap { position: relative; width: 100vw; height: 100vh; }
+#game-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+#hud { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+
+.hud-top {
+  position: absolute; top: 12px; left: 12px;
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.hud-box {
+  background: rgba(8, 16, 26, 0.62);
+  border: 1px solid rgba(140, 190, 235, 0.45);
+  border-radius: 8px; padding: 6px 12px 7px;
+  min-width: 108px; backdrop-filter: blur(2px);
+}
+.hud-label { font-size: 10px; letter-spacing: 0.14em; color: #9fc6e8; }
+.hud-value { font-size: 26px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.hud-unit { font-size: 12px; font-weight: 400; color: #b9c9d8; }
+
+.hud-mission {
+  position: absolute; top: 12px; right: 12px; text-align: right;
+  background: rgba(8, 16, 26, 0.62);
+  border: 1px solid rgba(140, 190, 235, 0.45);
+  border-radius: 8px; padding: 8px 14px;
+}
+#hud-mission-name { font-size: 17px; font-weight: 800; letter-spacing: 0.08em; color: #ffd23e; }
+#hud-rings, #hud-score { font-size: 13px; font-weight: 600; color: #dfe9f2; }
+
+.hud-fuel {
+  position: absolute; left: 12px; bottom: 12px; width: 190px;
+  background: rgba(8, 16, 26, 0.62);
+  border: 1px solid rgba(140, 190, 235, 0.45);
+  border-radius: 8px; padding: 8px 12px;
+}
+.fuel-track { height: 10px; background: #101820; border-radius: 5px; overflow: hidden; margin: 2px 0 8px; }
+.fuel-fill { height: 100%; background: #37d67a; border-radius: 5px; transition: width 0.2s; }
+.fuel-fill.low { background: #ff5a5a; }
+.thr-fill { height: 100%; background: #ffb347; border-radius: 5px; transition: width 0.1s; }
+
+.hud-compass {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 18px; font-size: 13px; font-weight: 700;
+  background: rgba(8, 16, 26, 0.55); border-radius: 6px; padding: 5px 14px;
+}
+.hud-compass .tick { color: #8fa8bd; }
+.hud-compass .tick-now { color: #ffd23e; font-size: 16px; }
+
+.hud-message {
+  position: absolute; top: 22%; left: 50%; transform: translateX(-50%);
+  font-size: 24px; font-weight: 800; letter-spacing: 0.04em;
+  color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+  opacity: 0; transition: opacity 0.25s; text-align: center; white-space: nowrap;
+}
+.hud-message.show { opacity: 1; }
+.hud-message.good { color: #8dff9e; }
+.hud-message.bad { color: #ff9a9a; }
+
+.hud-hint {
+  position: absolute; bottom: 12px; right: 12px; font-size: 11px; color: rgba(230, 240, 248, 0.75);
+  background: rgba(8, 16, 26, 0.45); border-radius: 6px; padding: 5px 9px;
+}
+
+#overlay { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+#overlay:empty { display: none; }
+
+.title-card, .end-card {
+  pointer-events: auto; text-align: center;
+  background: rgba(8, 16, 26, 0.78); border: 1px solid rgba(140, 190, 235, 0.5);
+  border-radius: 16px; padding: 28px 36px; max-width: 560px; width: calc(100% - 40px);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.5);
+}
+.title-kicker { font-size: 11px; letter-spacing: 0.28em; color: #9fc6e8; margin-bottom: 8px; }
+.title-card h1, .end-card h2 { font-size: 52px; line-height: 0.95; letter-spacing: 0.04em; color: #fff; }
+.end-card h2 { font-size: 34px; margin-bottom: 12px; }
+.title-sub { margin: 12px 0 18px; font-size: 15px; color: #c9d8e6; }
+.end-card p { margin: 6px 0; font-size: 15px; color: #dfe9f2; }
+
+.mission-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.mission-btn {
+  display: flex; flex-direction: column; gap: 2px; text-align: left;
+  background: rgba(47, 111, 208, 0.25); border: 1px solid rgba(140, 190, 235, 0.55);
+  border-radius: 10px; padding: 10px 14px; color: #fff; cursor: pointer;
+  font-family: inherit;
+}
+.mission-btn:hover { background: rgba(47, 111, 208, 0.5); }
+.mission-btn b { font-size: 15px; letter-spacing: 0.06em; }
+.mission-btn span { font-size: 12px; color: #b9c9d8; }
+
+.play-btn {
+  background: #ffd23e; color: #1a1405; border: none; border-radius: 10px;
+  font-size: 18px; font-weight: 800; letter-spacing: 0.1em;
+  padding: 12px 34px; cursor: pointer; font-family: inherit;
+}
+.play-btn:hover { background: #ffe27a; }
+.title-controls { margin-top: 14px; font-size: 12px; color: #9fb0c0; }
+
+#touch-controls { display: none; position: absolute; inset: auto 0 0 0; z-index: 8; justify-content: space-between; padding: 0 14px 18px; pointer-events: none; }
+#touch-controls.visible { display: flex; }
+#touch-controls button {
+  pointer-events: auto; width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(8, 16, 26, 0.6); border: 1px solid rgba(140, 190, 235, 0.6);
+  color: #fff; font-size: 20px; font-weight: 700; margin: 0 4px;
+}
+#touch-controls .touch-left, #touch-controls .touch-right { display: flex; align-items: flex-end; }
+#t-thr, #t-view { font-size: 12px !important; }
+
+@media (max-width: 640px) {
+  .hud-box { min-width: 84px; padding: 4px 8px; }
+  .hud-value { font-size: 19px; }
+  .title-card h1 { font-size: 36px; }
+  .hud-hint { display: none; }
+  .hud-fuel { width: 140px; }
+  .hud-message { font-size: 18px; white-space: normal; width: 90%; }
+}
